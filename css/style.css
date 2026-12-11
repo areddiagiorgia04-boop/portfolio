@@ -1,0 +1,128 @@
+/* VOICE   elegante, sobrio, come il bigliettino: bianco e nero, tanta aria
+   IDEA    il bigliettino AG al buio: monogramma Bodoni, nome in maiuscolo spaziato, la lineetta sotto
+   PICTURE il video a tutto schermo in apertura; i progetti come copertine 9:16 di reel
+   COLOUR  nero, bianco, grigi; l'unico "colore" e' la sfumatura argento della G
+   TYPE    Cormorant Garamond per titoli e nome, Bodoni Moda per il monogramma, Jost per il testo
+   LAYOUT  hero a schermo pieno col nome nell'angolo basso; sotto bande larghe; su telefono tutto in colonna */
+
+:root{
+  --bg:#0b0b0c;--bg2:#131315;--line:#26262a;--ink:#eeebe6;--mute:#8e8b86;
+  --acc:#ffffff;--silver:linear-gradient(100deg,#ffffff 20%,#7d7d80 60%,#e9e9ea 90%);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 "Jost",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,9vw,128px)}
+h2{font-size:clamp(36px,5vw,60px)}
+h3{font-size:clamp(24px,2.6vw,32px)}
+p{margin:0 0 1em;max-width:62ch}
+.mute{color:var(--mute)}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.slot{font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:4px 10px;display:inline-block}
+
+/* navigazione */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);background:#0b0b0cd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff10}
+.logo{text-decoration:none;display:flex;align-items:center;gap:14px;font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.32em;text-transform:uppercase}
+.logo img{height:40px;width:auto}
+.mono{position:relative;display:inline-block;width:1.9em;height:1.6em;font-family:"Bodoni Moda",Didot,serif;font-size:26px;letter-spacing:0;line-height:1}
+.mono .a{position:absolute;left:0;top:0;font-weight:400;font-size:1.05em}
+.mono .g{position:absolute;left:.55em;top:.32em;font-weight:500;font-size:1.05em;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rule{display:block;width:44px;height:1px;background:currentColor;margin:18px 0;opacity:.7}
+.caps{font-family:"Cormorant Garamond",serif;text-transform:uppercase;letter-spacing:.32em}
+.nav ul{display:flex;gap:clamp(14px,3vw,34px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--mute);padding:10px 0;transition:color .2s}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--ink)}
+
+/* apertura: foto verticale a destra che sfuma nel nero, nome a sinistra */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);align-items:end;overflow:hidden}
+.hero-foto{position:absolute;top:0;right:0;height:100%;width:52%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,#0000 0%,#0006 18%,#000 48%),linear-gradient(0deg,#0000 0%,#0008 18%,#000 45%),linear-gradient(180deg,#0000 0%,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000 0%,#0006 18%,#000 48%),linear-gradient(0deg,#0000 0%,#0008 18%,#000 45%),linear-gradient(180deg,#0000 0%,#000 14%);mask-composite:intersect}
+.hero-in{position:relative;z-index:2;padding:140px max(5vw,16px) clamp(40px,9vh,96px)}
+.hero h1{letter-spacing:.06em;text-transform:uppercase;font-weight:300;font-size:clamp(44px,7vw,104px)}
+.hero h1 span{display:block;color:var(--ink);opacity:.8;font-size:clamp(14px,1.4vw,18px);letter-spacing:.42em;margin-top:6px}
+.hero-sub{color:var(--mute);margin:28px 0 32px;max-width:34ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn:focus-visible,.card:focus-visible,.nav a:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
+
+/* chi sono */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(40px,5vw,72px)}
+
+/* servizi */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));border-top:1px solid var(--line)}
+.services div{padding:32px 28px 32px 0;border-bottom:1px solid var(--line)}
+.services h3{margin-bottom:12px}
+.services p{color:var(--mute);font-size:15px}
+
+/* intestazioni di sezione */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-size:15px;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn.fill:hover{background:transparent;color:var(--ink)}
+
+/* card progetto (come aipem.it/progetti): copertina orizzontale col profilo instagram dentro, titolo sotto */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.card{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:border-color .3s}
+.card:hover{border-color:#55555a}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#18181b}
+.thumb .cover{position:absolute;inset:0;background:center/cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cover{transform:scale(1.04)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 55%,#000b 100%)}
+.ig{position:absolute;z-index:2;left:16px;bottom:14px;right:16px;display:flex;align-items:center;gap:10px;color:#fff}
+.av{width:40px;height:40px;border-radius:50%;flex:none;background:#0b0b0c center/cover;border:1.5px solid #fff;display:grid;place-items:center;font-family:"Bodoni Moda",serif;font-size:15px}
+.ig b{display:block;font-size:14px;font-weight:500;line-height:1.2}
+.ig small{font-size:13px;opacity:.75}
+.initials{position:absolute;inset:0;display:grid;place-items:center;font-family:"Bodoni Moda",serif;font-size:clamp(56px,7vw,96px);color:#ffffff1c}
+.blur{position:absolute;inset:-30px;background:center 60%/cover;filter:blur(22px) brightness(.38) saturate(.8)}
+.phone{position:absolute;left:50%;top:9%;width:36%;aspect-ratio:750/1506;transform:translateX(-50%);border:5px solid #1d1d20;border-radius:22px;overflow:hidden;background:#0c1014;box-shadow:0 24px 60px #000c,0 0 0 1px #ffffff1f;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.phone img{width:100%;margin-top:-15.74%}
+.card:hover .phone{transform:translate(-50%,-4%)}
+.phone.big{position:relative;left:auto;top:auto;transform:none;width:min(300px,100%);margin:0 auto 22px;border-width:7px;border-radius:30px;aspect-ratio:750/1460}
+.meta{padding:22px 22px 26px}
+.meta h3{font-family:"Jost",sans-serif;font-weight:400;font-size:15px;letter-spacing:.12em;text-transform:uppercase;line-height:1.45}
+.meta small{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.page-title{text-align:center;padding-top:150px;padding-bottom:56px}
+.page-title .rule{margin:22px auto}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* pagina progetto */
+.p-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);padding-top:140px}
+.profile{border:1px solid var(--line);border-radius:12px;padding:26px 22px;background:var(--bg2);align-self:start;text-align:center}
+.profile .row{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.profile .av{width:72px;height:72px;font-size:22px}
+.profile .stats{display:flex;gap:22px;font-size:14px;color:var(--mute);margin-bottom:18px;flex-wrap:wrap}
+.profile .stats b{color:var(--ink);font-size:17px;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.tags li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--mute)}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px;align-items:start}
+.reels .ph{aspect-ratio:9/16;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);font-size:14px}
+.instagram-media{min-width:0!important;margin:0!important}
+.back{font-size:14px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+
+/* contatti e footer */
+.cta{text-align:left;border-top:1px solid var(--line)}
+.cta h2{font-size:clamp(44px,7vw,96px);margin-bottom:32px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink)}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-foto{width:100%;-webkit-mask-image:linear-gradient(0deg,#0000 0%,#0003 22%,#000c 50%,#000 70%);mask-image:linear-gradient(0deg,#0000 0%,#0003 22%,#000c 50%,#000 70%)}
+  .about,.p-top{grid-template-columns:minmax(0,1fr)}
+  }
+@media(max-width:600px){
+  .nav{padding-block:12px}
+  .nav ul{gap:16px}
+  .nav ul a{font-size:14px}
+  .logo>span:last-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
