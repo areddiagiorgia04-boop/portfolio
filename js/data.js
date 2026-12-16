@@ -87,10 +87,31 @@ window.PROGETTI = [
     profilo: "https://www.instagram.com/stefaniaspadafora/",
     follower: "", avatar: "assets/profili/stefania-spadafora-avatar.jpg", cover: "",
     screenshot: "assets/profili/stefania-spadafora.jpg",
-    intro: "Contenuti raw creati sul posto durante il Monte-Carlo Startup Festival 2026, insieme al team Elev8.",
+    inEvidenza: true,
+    intro: "Contenuti raw creati sul posto durante la prima edizione del Monte-Carlo Startup Festival, la serata degli Unicorn Awards ideata da Stefania Spadafora con Metodo Unicorno. Ero lì insieme al team Elev8.",
     lavoro: ["Contenuti raw", "Copertura evento", "Team Elev8"],
     risultati: [],
-    reel: []
+    reel: [],
+    evento: {
+      titolo: "Monte-Carlo Startup Festival · Unicorn Awards 2026",
+      fatti: [
+        ["Data", "7 dicembre 2026"],
+        ["Luogo", "Salle des Arts, One Monte-Carlo"],
+        ["In sala", "circa 150 ospiti tra founder e investitori"],
+        ["Conduzione", "Vanessa Grey, RTL 102.5"]
+      ],
+      testo: [
+        "La prima edizione del primo festival del Principato di Monaco dedicato a startup e tecnologia, a pochi passi dal Casinò. L'ha ideato l'ingegnera Stefania Spadafora, fondatrice di Metodo Unicorno, il percorso con cui prepara le startup tecnologiche ai round di investimento.",
+        "In sala c'erano founder, business angel, fondi di venture capital, family office e grandi aziende arrivati da Italia, Francia, Svizzera, Lussemburgo, Monaco, Bruxelles e Stati Uniti. Le startup, selezionate dal comitato tecnico-scientifico di Metodo Unicorno, sono state valutate da una giuria di investitori e premiate negli Unicorn Awards: premi di categoria, riconoscimenti Best Frontier Innovation e il Partner 24 Ore Special Award.",
+        "A condurre la serata c'era Vanessa Grey di RTL 102.5. Media partner Il Sole 24 Ore Professionale, partner ufficiale l'incubatore Ecoarea."
+      ],
+      fonte: { nome: "Milano Finanza", url: "https://www.milanofinanza.it/news/monte-carlo-al-via-il-primo-startup-festival-internazionale-con-metodo-unicorno-di-stefania-spadafora-202612151056157840" },
+      post: [
+        "https://www.instagram.com/p/Dguo9SZjQZb/",
+        "https://www.instagram.com/reel/DgsyBubFlHH/",
+        "https://www.instagram.com/reel/DgqJvwWRtId/"
+      ]
+    }
   },
   {
     slug: "dinamici",

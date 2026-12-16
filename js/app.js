@@ -19,8 +19,9 @@
   const phone = (p, cls) => `<div class="phone ${cls || ""}"><img src="${esc(p.screenshot)}" alt="Profilo Instagram di @${esc(p.handle)}" loading="lazy"></div>`;
   const avatar = p => `<div class="av" ${p.avatar ? `style="background-image:url('${esc(p.avatar)}')"` : ""}>${p.avatar ? "" : iniziali(p.cliente)}</div>`;
   const card = p => `
-    <a class="card" href="progetto.html#${esc(p.slug)}">
+    <a class="card${p.inEvidenza ? " big" : ""}" href="progetto.html#${esc(p.slug)}">
       <div class="thumb">
+        ${p.inEvidenza && p.evento ? `<div class="feat"><small>${esc(p.evento.fatti[0][1])} · Monte-Carlo</small><b>${esc(p.evento.titolo)}</b></div>` : ""}
         ${p.cover ? `<div class="cover" style="background-image:url('${esc(p.cover)}')"></div>`
           : p.screenshot ? `<div class="blur" style="background-image:url('${esc(p.screenshot)}')"></div>${phone(p)}`
           : `<div class="initials">${iniziali(p.cliente)}</div>`}
@@ -37,6 +38,21 @@
     const p = P.find(x => x.slug === location.hash.slice(1)) || P[0];
     if (!p) return;
     document.title = p.cliente + " · " + (S.nome || "Portfolio");
+    const emb = u => `<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14"><a href="${esc(u)}">Guarda il post su Instagram</a></blockquote>`;
+    const ev = p.evento;
+    const evento = ev ? `
+      <section class="band wrap evento" style="padding-top:0">
+        <div class="ev-head">
+          <p class="caps mute" style="font-size:13px;margin:0">L'evento</p>
+          <h2>${esc(ev.titolo)}</h2>
+          <span class="rule"></span>
+        </div>
+        <dl class="ev-fatti">${ev.fatti.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        <div class="ev-testo">${ev.testo.map(t => `<p>${esc(t)}</p>`).join("")}
+          ${ev.fonte ? `<p class="mute" style="font-size:14px">Fonte: <a href="${esc(ev.fonte.url)}" target="_blank" rel="noopener">${esc(ev.fonte.nome)}</a></p>` : ""}</div>
+        <div class="head" style="margin:56px 0 32px"><h3>La serata raccontata sui social</h3></div>
+        <div class="reels">${ev.post.map(emb).join("")}</div>
+      </section>` : "";
     const reel = p.reel.map(u => `<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14"><a href="${esc(u)}">Guarda il reel su Instagram</a></blockquote>`).join("");
     const stats = p.risultati.filter(r => r.n);
     det.innerHTML = `
@@ -56,11 +72,12 @@
           <a class="btn fill" href="${esc(p.profilo)}" target="_blank" rel="noopener">Apri @${esc(p.handle)} su Instagram</a>
         </aside>
       </section>
+      ${evento}
       ${reel ? `<section class="band wrap" style="padding-top:0">
         <div class="head"><h2>Alcuni dei video realizzati</h2></div>
         <div class="reels">${reel}</div>
       </section>` : ""}`;
-    if (p.reel.length) {
+    if (p.reel.length || (ev && ev.post.length)) {
       if (window.instgrm) window.instgrm.Embeds.process();
       else { const s = document.createElement("script"); s.async = true; s.src = "https://www.instagram.com/embed.js"; document.body.appendChild(s); }
     }

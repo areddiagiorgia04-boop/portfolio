@@ -82,12 +82,28 @@ p{margin:0 0 1em;max-width:62ch}
 .phone img{width:100%;margin-top:-15.74%}
 .card:hover .phone{transform:translate(-50%,-4%)}
 .phone.big{position:relative;left:auto;top:auto;transform:none;width:min(300px,100%);margin:0 auto 22px;border-width:7px;border-radius:30px;aspect-ratio:750/1460}
+.card.big{grid-column:1/-1}
+.card.big .thumb{aspect-ratio:21/9}
+.card.big .phone{left:auto;right:8%;transform:none;width:19%;top:10%}
+.card.big:hover .phone{transform:translateY(-4%)}
+.feat{position:absolute;z-index:2;left:clamp(20px,4vw,48px);bottom:clamp(20px,4vw,48px);max-width:52%;color:#fff}
+.feat small{display:block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
+.feat b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(28px,4vw,56px);line-height:1.05}
+.evento{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,6vw,96px);border-top:1px solid var(--line);padding-top:clamp(40px,5vw,72px)!important}
+.evento .ev-head,.evento .ev-fatti{grid-column:1}
+.evento .ev-testo{grid-column:2;grid-row:1/3}
+.evento .head,.evento .reels{grid-column:1/-1}
+.evento .ev-head h2{font-size:clamp(32px,3.4vw,48px);line-height:1.1}
+.ev-fatti{margin:24px 0 0;display:grid;gap:18px}
+.ev-fatti dt{font-size:13px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+.ev-fatti dd{margin:2px 0 0;font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.2}
 .meta{padding:22px 22px 26px}
 .meta h3{font-family:"Jost",sans-serif;font-weight:400;font-size:15px;letter-spacing:.12em;text-transform:uppercase;line-height:1.45}
 .meta small{display:block;font-size:13px;color:var(--mute);margin-top:6px}
 .page-title{text-align:center;padding-top:150px;padding-bottom:56px}
 .page-title .rule{margin:22px auto}
-@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.card.big .thumb{aspect-ratio:4/5}.card.big .phone{right:auto;left:50%;transform:translateX(-50%);width:46%;top:6%}.card.big:hover .phone{transform:translate(-50%,-4%)}.feat{max-width:none;right:20px}}
+@media(max-width:860px){.evento{grid-template-columns:minmax(0,1fr)}.evento .ev-testo{grid-column:1;grid-row:auto;margin-top:32px}}
 
 /* pagina progetto */
 .p-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);padding-top:140px}
