@@ -40,7 +40,7 @@ p{margin:0 0 1em;max-width:62ch}
 
 /* apertura: foto verticale a destra che sfuma nel nero, nome a sinistra */
 .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);align-items:end;overflow:hidden}
-.hero-foto{position:absolute;top:0;right:0;height:100%;width:52%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,#0000 0%,#0006 18%,#000 48%),linear-gradient(0deg,#0000 0%,#0008 18%,#000 45%),linear-gradient(180deg,#0000 0%,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000 0%,#0006 18%,#000 48%),linear-gradient(0deg,#0000 0%,#0008 18%,#000 45%),linear-gradient(180deg,#0000 0%,#000 14%);mask-composite:intersect}
+.hero-foto{position:absolute;top:0;right:0;height:100%;width:52%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,#0000 0%,#0006 18%,#000 48%),linear-gradient(0deg,#0000 0%,#0008 18%,#000 45%),linear-gradient(180deg,#0000 0%,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000 0%,#0006 18%,#000 48%),linear-gradient(0deg,#0000 0%,#0008 18%,#000 45%),linear-gradient(180deg,#0000 0%,#000 14%);mask-composite:intersect}
 .hero-in{position:relative;z-index:2;padding:140px max(5vw,16px) clamp(40px,9vh,96px)}
 .hero h1{letter-spacing:.06em;text-transform:uppercase;font-weight:300;font-size:clamp(44px,7vw,104px)}
 .hero h1 span{display:block;color:var(--ink);opacity:.8;font-size:clamp(14px,1.4vw,18px);letter-spacing:.42em;margin-top:6px}
