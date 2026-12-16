@@ -7,7 +7,7 @@
 window.SITO = {
   nome: "Giorgia Areddia",
   ruolo: "Digital marketing",
-  email: "info@areddiagiorgia.com",
+  email: "areddiagiorgia04@gmail.com",
   telefono: "+39 349 297 1497",
   instagram: "https://www.instagram.com/",          // ESEMPIO: il tuo profilo
   whatsapp: "https://wa.me/393492971497",
